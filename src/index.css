@@ -1,0 +1,447 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0f1a;
+  --surface: #1a1a2e;
+  --surface2: #22223b;
+  --border: #2e2e4a;
+  --text: #e0e0f0;
+  --text-muted: #8888aa;
+  --primary: #7c8cf8;
+  --primary-dark: #5a6ae8;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #38bdf8;
+  --radius: 10px;
+  --shadow: 0 2px 12px rgba(0,0,0,0.4);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ===== App Layout ===== */
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1rem 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Header ===== */
+.app-header {
+  padding: 1.5rem 0 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.header-sous-titre {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.btn-nouveau-jour {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+.btn-nouveau-jour:hover { background: var(--primary-dark); }
+
+/* ===== Notification ===== */
+.notification {
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius);
+  margin: 0.75rem 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.notification-succes { background: #14532d; color: #bbf7d0; border: 1px solid #22c55e; }
+.notification-erreur { background: #450a0a; color: #fecaca; border: 1px solid #ef4444; }
+.notification-info { background: #0c4a6e; color: #bae6fd; border: 1px solid #38bdf8; }
+
+/* ===== Navigation ===== */
+.navigation {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.nav-btn {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.45rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+.nav-btn:hover { color: var(--text); background: var(--surface2); }
+.nav-btn.actif {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+  font-weight: 600;
+}
+
+/* ===== Main Content ===== */
+.contenu-principal {
+  flex: 1;
+}
+
+/* ===== Footer ===== */
+.app-footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  padding: 1.5rem 0 0.5rem;
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+}
+
+/* ===== Sections ===== */
+.section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.section h3 {
+  font-size: 1rem;
+  color: var(--primary);
+  margin-bottom: 0.9rem;
+}
+
+/* ===== Champs ===== */
+.champ {
+  margin-bottom: 0.85rem;
+  flex: 1;
+}
+.champ label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+}
+.champ input,
+.champ textarea,
+.champ select {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  color: var(--text);
+  padding: 0.55rem 0.8rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+  outline: none;
+}
+.champ input:focus,
+.champ textarea:focus,
+.champ select:focus {
+  border-color: var(--primary);
+}
+.champ textarea { resize: vertical; }
+.champ select option { background: var(--surface2); }
+
+.champs-ligne {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.champs-ligne .champ { min-width: 140px; }
+
+/* ===== Déficit ===== */
+.deficit-champ {
+  border-radius: 8px;
+  padding: 0.5rem 0.8rem;
+  transition: background 0.3s;
+}
+.deficit-positif { background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3) !important; }
+.deficit-negatif { background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.3) !important; }
+.deficit-neutre { background: var(--surface2); }
+
+.deficit-valeur {
+  font-size: 1.6rem;
+  font-weight: 700;
+  margin: 0.2rem 0;
+}
+.deficit-positif .deficit-valeur { color: var(--success); }
+.deficit-negatif .deficit-valeur { color: var(--danger); }
+.deficit-sous-label { font-size: 0.78rem; color: var(--text-muted); }
+
+/* ===== Avertissement ===== */
+.avertissement {
+  background: rgba(245,158,11,0.12);
+  border: 1px solid rgba(245,158,11,0.3);
+  border-radius: 7px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.85rem;
+  color: #fcd34d;
+  margin-bottom: 0.9rem;
+}
+
+.info-estimation {
+  font-size: 0.82rem;
+  color: var(--info);
+  margin: 0.5rem 0 0.8rem;
+}
+
+/* ===== Exercices ===== */
+.carte-exercice {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  margin-bottom: 0.85rem;
+}
+.carte-exercice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.btn-supprimer {
+  background: none;
+  border: none;
+  color: var(--danger);
+  cursor: pointer;
+  font-size: 0.9rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 5px;
+}
+.btn-supprimer:hover { background: rgba(239,68,68,0.1); }
+
+/* ===== Boutons ===== */
+.btn-principal {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.65rem 1.4rem;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: background 0.2s;
+  margin-top: 0.5rem;
+}
+.btn-principal:hover { background: var(--primary-dark); }
+
+.btn-secondaire {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: all 0.2s;
+  margin-top: 0.5rem;
+}
+.btn-secondaire:hover { border-color: var(--primary); color: var(--primary); }
+
+.btn-icone {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  padding: 0.2rem 0.4rem;
+  border-radius: 5px;
+}
+.btn-icone:hover { background: var(--surface2); }
+.btn-confirmer { background: rgba(245,158,11,0.15); color: #fcd34d; font-size: 0.8rem; }
+
+.texte-vide {
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  padding: 1.5rem 0;
+}
+
+/* ===== Historique ===== */
+.historique h2,
+.graphiques h2,
+.formulaire-jour h2,
+.parametres h2 {
+  font-size: 1.4rem;
+  color: var(--text);
+  margin-bottom: 1.25rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+thead {
+  background: var(--surface2);
+}
+
+th {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  color: var(--text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+td {
+  padding: 0.7rem 0.9rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+tbody tr:hover { background: var(--surface); }
+tbody tr:last-child td { border-bottom: none; }
+
+.td-sport { max-width: 120px; }
+.td-commentaire { max-width: 160px; color: var(--text-muted); font-size: 0.82rem; }
+.td-actions { white-space: nowrap; }
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.badge-positif { background: rgba(34,197,94,0.15); color: var(--success); }
+.badge-negatif { background: rgba(239,68,68,0.15); color: var(--danger); }
+.badge-neutre { background: var(--surface2); color: var(--text-muted); }
+
+/* ===== Graphiques ===== */
+.resume-hebdo {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.resume-hebdo h3 { font-size: 1rem; color: var(--primary); margin-bottom: 1rem; }
+
+.resume-grille {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.resume-carte {
+  flex: 1;
+  min-width: 120px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  text-align: center;
+}
+.resume-label { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+.resume-valeur { font-size: 1.2rem; font-weight: 700; }
+
+.graphique-bloc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.graphique-bloc h3 { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1rem; }
+
+/* ===== Paramètres ===== */
+.champ-param { max-width: 260px; }
+.description-param { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 0.6rem; }
+.formule-bloc {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 0.6rem 1rem;
+  font-family: monospace;
+  font-size: 0.95rem;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+  display: inline-block;
+}
+.erreur-message {
+  color: var(--danger);
+  font-size: 0.85rem;
+  margin: 0.5rem 0;
+  padding: 0.4rem 0.7rem;
+  background: rgba(239,68,68,0.1);
+  border-radius: 6px;
+}
+.message-succes {
+  color: var(--success);
+  font-size: 0.88rem;
+  margin-top: 0.7rem;
+  padding: 0.4rem 0.7rem;
+  background: rgba(34,197,94,0.1);
+  border-radius: 6px;
+}
+
+.liste-info {
+  padding-left: 1.3rem;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+.liste-info li { margin-bottom: 0.4rem; }
+
+/* ===== Couleurs utilitaires ===== */
+.texte-vert { color: var(--success); }
+.texte-rouge { color: var(--danger); }
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .app-header { flex-direction: column; align-items: flex-start; }
+  .navigation { gap: 0.35rem; }
+  .nav-btn { font-size: 0.8rem; padding: 0.4rem 0.65rem; }
+  .champs-ligne { flex-direction: column; }
+  .resume-grille { gap: 0.6rem; }
+  .resume-carte { min-width: 90px; }
+}
